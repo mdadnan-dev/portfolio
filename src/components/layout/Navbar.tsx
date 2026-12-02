@@ -9,6 +9,7 @@ const navigationLinks = [
   { label: "About", href: "#about" },
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
+  { label: "Skills", href: "#skills" },
 ];
 
 export default function Navbar() {
@@ -39,7 +40,7 @@ export default function Navbar() {
         <div className="hidden items-center gap-8 md:flex">
             {navigationLinks.map((link) => (
             <a key={link.href}
-                href={link.href}
+                 href={link.href}
                 className="nav-link text-sm font-medium text-zinc-400 transition-colors hover:text-white">
                 {link.label}
              </a>
