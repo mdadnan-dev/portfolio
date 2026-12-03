@@ -1,12 +1,6 @@
 
 import HeroBackground from "@/components/ui/HeroBackground";
-
-import {
-  FileText,
-  ArrowUpRight,
-  BriefcaseBusiness,
-} from "lucide-react";
-
+import { ArrowUpRight } from "lucide-react";
 import { contactInformation } from "@/data/contact";
 
 const skills = [
@@ -26,7 +20,6 @@ export default function Hero() {
   )?.url;
 
   const email = contactInformation.email;
-
   const resume = contactInformation.resume;
 
   return (
@@ -100,19 +93,19 @@ export default function Hero() {
 
           {/* Call-to-Action Buttons */}
 
-          <div className="animate-fade-up animation-delay-600 mt-10 flex flex-wrap gap-3">
+          <div className="animate-fade-up animation-delay-600 mt-10 grid w-full max-w-xl grid-cols-1 gap-3 min-[380px]:grid-cols-2">
 
             {/* Explore My Work */}
 
             <a
               href="#projects"
-              className="interactive-button inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-indigo-500 px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-600 min-[380px]:w-auto motion-reduce:transition-none"
+              className="interactive-button inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-indigo-500 px-4 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-600 motion-reduce:transition-none"
             >
               Explore My Work
 
               <ArrowUpRight
                 aria-hidden="true"
-                className="h-4 w-4"
+                className="h-4 w-4 shrink-0"
               />
             </a>
 
@@ -124,13 +117,13 @@ export default function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Visit my GitHub profile"
-                className="interactive-button inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-zinc-700 px-5 py-3.5 text-sm font-semibold text-zinc-300 transition-colors hover:border-indigo-400 hover:text-white min-[380px]:w-auto motion-reduce:transition-none"
+                className="interactive-button inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-zinc-700 px-4 py-3.5 text-sm font-semibold text-zinc-300 transition-colors hover:border-indigo-400 hover:text-white motion-reduce:transition-none"
               >
                 GitHub
 
                 <ArrowUpRight
                   aria-hidden="true"
-                  className="h-4 w-4"
+                  className="h-4 w-4 shrink-0"
                 />
               </a>
             )}
@@ -143,18 +136,13 @@ export default function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="View resume PDF in a new tab"
-                className="interactive-button inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-indigo-500/40 bg-indigo-500/5 px-5 py-3.5 text-sm font-semibold text-indigo-300 transition-colors hover:border-indigo-400 hover:bg-indigo-500/10 hover:text-white min-[380px]:w-auto motion-reduce:transition-none"
+                className="interactive-button inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-indigo-500/40 bg-indigo-500/5 px-4 py-3.5 text-sm font-semibold text-indigo-300 transition-colors hover:border-indigo-400 hover:bg-indigo-500/10 hover:text-white motion-reduce:transition-none"
               >
-                <FileText
-                  aria-hidden="true"
-                  className="h-4 w-4"
-                />
-
                 Resume
 
                 <ArrowUpRight
                   aria-hidden="true"
-                  className="h-4 w-4"
+                  className="h-4 w-4 shrink-0"
                 />
               </a>
             )}
@@ -167,18 +155,13 @@ export default function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Visit my LinkedIn profile"
-                className="interactive-button inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-sky-500/30 bg-sky-500/5 px-5 py-3.5 text-sm font-semibold text-sky-400 transition-colors hover:border-sky-400 hover:bg-sky-500/10 hover:text-white min-[380px]:w-auto motion-reduce:transition-none"
+                className="interactive-button inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-sky-500/30 bg-sky-500/5 px-4 py-3.5 text-sm font-semibold text-sky-400 transition-colors hover:border-sky-400 hover:bg-sky-500/10 hover:text-white motion-reduce:transition-none"
               >
-                <BriefcaseBusiness
-                  aria-hidden="true"
-                  className="h-4 w-4"
-                />
-
                 LinkedIn
 
                 <ArrowUpRight
                   aria-hidden="true"
-                  className="h-4 w-4"
+                  className="h-4 w-4 shrink-0"
                 />
               </a>
             )}

@@ -258,3 +258,34 @@ section[id] {
 #home {
   scroll-margin-top: 0;
 }
+
+
+/* =========================================
+   Scroll-Triggered Reveal Animation
+   ========================================= */
+
+@keyframes scroll-reveal {
+  from {
+    opacity: 0.2;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scroll-reveal-active {
+  animation: scroll-reveal 550ms ease-out both;
+}
+
+/* Respect accessibility preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal-active {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

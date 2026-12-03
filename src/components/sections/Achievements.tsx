@@ -5,10 +5,12 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import AchievementCard from "@/components/ui/AchievementCard";
 
 import { achievements } from "@/data/achievements";
+import SectionContainer from "@/components/ui/SectionContainer";
+
 
 export default function Achievements() {
   return (
-    <section
+    <SectionContainer
       id="achievements"
       className="relative border-t border-zinc-800/60 px-4 py-20 sm:px-6 sm:py-28"
     >
@@ -74,6 +76,6 @@ export default function Achievements() {
         </div>
 
       </div>
-    </section>
+    </SectionContainer>
   );
 }

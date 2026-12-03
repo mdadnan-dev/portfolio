@@ -10,6 +10,7 @@ import {
 
 import SectionHeading from "@/components/ui/SectionHeading";
 import BentoCard from "@/components/ui/BentoCard";
+import SectionContainer from "@/components/ui/SectionContainer";
 
 const interests = [
   "Software Engineering",
@@ -31,8 +32,7 @@ const coursework = [
 
 export default function About() {
   return (
-    <section
-      id="about"
+    <SectionContainer   id="about"
       className="relative border-t border-zinc-800/60 bg-zinc-900/20 px-4 py-20 sm:px-6 sm:py-28"
     >
       <div className="mx-auto max-w-7xl">
@@ -102,21 +102,21 @@ export default function About() {
                     <span className="font-mono text-xs text-emerald-400"> In progress  </span>
                 </div>
             </div>
-            
+
               <h3 className="mb-4 text-xl font-semibold text-white">
                 Education
               </h3>
-            
+
               {/* Degree */}
               <p className="text-lg font-semibold leading-relaxed text-zinc-200">
                 Master of Science in Computer Science
               </p>
-            
+
               {/* University */}
               <p className="mt-2 text-sm font-medium text-indigo-300">
                 DePaul University
               </p>
-            
+
               {/* Location */}
               <div className="mt-4 flex items-center gap-2 text-sm text-zinc-400">
                 <MapPin
@@ -252,6 +252,6 @@ export default function About() {
 
         </div>
       </div>
-    </section>
+    </SectionContainer>
   );
 }

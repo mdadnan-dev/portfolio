@@ -11,6 +11,7 @@ import ExperienceTimeline from "@/components/ui/ExperienceTimeline";
 
 import { experiences } from "@/data/experience";
 import ProfessionalImpact from "@/components/ui/ProfessionalImpact";
+import SectionContainer from "@/components/ui/SectionContainer";
 
 export default function Experience() {
   const totalRoles = experiences.length;
@@ -51,7 +52,7 @@ export default function Experience() {
   ];
 
   return (
-    <section
+    <SectionContainer
       id="experience"
       className="relative border-t border-zinc-800/60 bg-zinc-900/20 px-4 py-20 sm:px-6 sm:py-28"
     >
@@ -134,6 +135,6 @@ export default function Experience() {
         </div>
 
       </div>
-    </section>
+    </SectionContainer>
   );
 }

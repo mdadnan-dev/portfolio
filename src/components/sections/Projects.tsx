@@ -19,6 +19,7 @@ import ProjectCard from "@/components/ui/ProjectCard";
 
 import { projects } from "@/data/projects";
 import type { ProjectCategory } from "@/data/projects";
+import SectionContainer from "@/components/ui/SectionContainer";
 
 type ProjectFilter = "all" | ProjectCategory;
 
@@ -71,7 +72,7 @@ export default function Projects() {
   );
 
   return (
-    <section
+    <SectionContainer
       id="projects"
       className="
         relative border-t border-zinc-800/60
@@ -298,6 +299,6 @@ export default function Projects() {
         </div>
 
       </div>
-    </section>
+    </SectionContainer>
   );
 }

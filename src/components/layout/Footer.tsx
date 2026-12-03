@@ -140,7 +140,7 @@ export default function Footer() {
               All rights reserved.
             </p>
 
-            <p className="font-mono text-xs text-zinc-500">
+            <p className="font-mono text-xs text-zinc-400">
               Designed &amp; engineered with attention to detail.
             </p>
 

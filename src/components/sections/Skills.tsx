@@ -22,6 +22,7 @@ import BentoCard from "@/components/ui/BentoCard";
 
 import { skillCategories } from "@/data/skills";
 import type { SkillCategoryId } from "@/data/skills";
+import SectionContainer from "@/components/ui/SectionContainer";
 
 type Filter = "all" | SkillCategoryId;
 
@@ -112,7 +113,7 @@ export default function Skills() {
   );
 
   return (
-    <section
+    <SectionContainer
       id="skills"
       className="relative border-t border-zinc-800/60 bg-zinc-900/20 px-4 py-20 sm:px-6 sm:py-28"
     >
@@ -249,6 +250,6 @@ export default function Skills() {
         </p>
 
       </div>
-    </section>
+    </SectionContainer>
   );
 }
