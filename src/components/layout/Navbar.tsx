@@ -3,13 +3,13 @@
 
 import { useState } from "react";
 
-
 const navigationLinks = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
-  { label: "Skills", href: "#skills" },
+  { label: "Achievements", href: "#achievements" },
 ];
 
 export default function Navbar() {
@@ -62,7 +62,7 @@ export default function Navbar() {
           aria-expanded={isMenuOpen}
           aria-controls="mobile-navigation"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className="flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-800 text-white transition-colors hover:bg-zinc-800 md:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-800 text-white transition-colors hover:bg-zinc-800 lg:hidden"
         >
           {isMenuOpen ? (
             <svg
@@ -97,7 +97,7 @@ export default function Navbar() {
       {/* Mobile Navigation */}
       <div
         id="mobile-navigation"
-        className={`border-t border-zinc-800 bg-[#09090b] md:hidden ${
+        className={`border-t border-zinc-800 bg-[#09090b] lgS:hidden ${
           isMenuOpen ? "block" : "hidden"
         }`}
       >
