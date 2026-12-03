@@ -2,7 +2,7 @@
 "use client";
 
 import { useState } from "react";
-
+import { contactInformation } from "@/data/contact";
 const navigationLinks = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
@@ -14,6 +14,9 @@ const navigationLinks = [
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const emailUrl = contactInformation.socialLinks.find(
+  (link) => link.id === "email"
+)?.url;
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-zinc-800/60 bg-[#09090b]/80 backdrop-blur-xl">
@@ -49,7 +52,7 @@ export default function Navbar() {
 
         {/* Desktop Contact Button */}
         <a
-          href="#contact"
+          href={emailUrl}
           className="hidden rounded-lg border border-indigo-500/40 px-5 py-2.5 text-sm font-medium text-indigo-300 transition-colors hover:border-indigo-400 hover:bg-indigo-500/10 md:inline-flex"
         >
           Let&apos;s Talk ↗
@@ -114,7 +117,7 @@ export default function Navbar() {
           ))}
 
           <a
-            href="#contact"
+            href={emailUrl}
             onClick={() => setIsMenuOpen(false)}
             className="mt-2 rounded-lg border border-indigo-500/40 px-4 py-3 text-center text-sm font-medium text-indigo-300"
           >
