@@ -15,14 +15,29 @@ export default function HeroBackground() {
         }}
       />
 
-      {/* Indigo Ambient Glow */}
-      <div className="absolute -right-40 -top-40 h-[600px] w-[600px] rounded-full bg-indigo-600/15 blur-[140px]" />
-
-      {/* Cyan Ambient Glow */}
-      <div className="absolute -bottom-40 -left-40 h-[500px] w-[500px] rounded-full bg-cyan-600/10 blur-[140px]" />
-
-      {/* Central Violet Glow */}
-      <div className="absolute left-1/2 top-1/2 h-[400px] w-[400px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-600/5 blur-[120px]" />
+      {/* Optimized Ambient Lighting */}
+      <div
+        className="absolute inset-0"
+        style={{
+          backgroundImage: `
+            radial-gradient(
+              ellipse 500px 450px at 90% 5%,
+              rgba(79, 70, 229, 0.15),
+              transparent 100%
+            ),
+            radial-gradient(
+              ellipse 450px 400px at 5% 95%,
+              rgba(8, 145, 178, 0.10),
+              transparent 100%
+            ),
+            radial-gradient(
+              ellipse 350px 350px at 50% 50%,
+              rgba(124, 58, 237, 0.05),
+              transparent 100%
+            )
+          `,
+        }}
+      />
 
       {/* Bottom Gradient Fade */}
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#09090b] to-transparent" />

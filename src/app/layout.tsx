@@ -2,74 +2,145 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { structuredData } from "@/data/structuredData";
+
+/* =========================================
+   Font Configuration
+   ========================================= */
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
   display: "swap",
+  preload: true,
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
+  preload: true,
 });
 
+/* =========================================
+   Website Configuration
+   ========================================= */
+
+const siteUrl = "https://mdadnan-dev.github.io/portfolio/";
+
+const siteName = "Adnan Yunus Mohammed";
+
+const siteTitle =
+  "Adnan Yunus Mohammed | Software Engineering, AI & Cloud";
+
+const siteDescription =
+  "Computer Science graduate student at DePaul University focused on software engineering, artificial intelligence, machine learning, and cloud systems. Explore my projects, research, technical skills, and professional experience.";
+
+/* =========================================
+   SEO Metadata
+   ========================================= */
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+
   title: {
-    default: "Adnan Yunus Mohammed | Engineering Portfolio",
+    default: siteTitle,
     template: "%s | Adnan Yunus Mohammed",
   },
 
-  description:
-    "Explore the engineering portfolio of Adnan Yunus Mohammed, a Computer Science graduate student focused on software engineering, artificial intelligence, machine learning, and cloud systems.",
+  description: siteDescription,
 
   applicationName: "Adnan Yunus Mohammed Portfolio",
 
   authors: [
     {
-      name: "Adnan Yunus Mohammed",
+      name: siteName,
+      url: siteUrl,
     },
   ],
 
-  creator: "Adnan Yunus Mohammed",
+  creator: siteName,
+
+  publisher: siteName,
 
   keywords: [
     "Adnan Yunus Mohammed",
+    "Adnan Developer Portfolio",
     "Software Engineering",
+    "Software Engineer",
+    "Backend Development",
     "Artificial Intelligence",
     "Machine Learning",
     "Cloud Computing",
-    "Kubernetes",
+    "Cloud Systems",
     "Distributed Systems",
+    "Kubernetes",
+    "Docker",
+    "Python",
+    "FastAPI",
+    "PostgreSQL",
+    "TypeScript",
+    "Next.js",
     "Computer Science",
     "DePaul University",
+    "Computer Science Graduate Student",
+    "Engineering Portfolio",
     "Developer Portfolio",
+    "Chicago",
   ],
 
+  /* Canonical URL */
+
+  alternates: {
+    canonical: siteUrl,
+  },
+
+  /* Open Graph Metadata */
+
   openGraph: {
-    title: "Adnan Yunus Mohammed | Engineering Portfolio",
-    description:
-      "Explore my software engineering projects, AI experiments, and cloud systems research.",
+    title: siteTitle,
+    description: siteDescription,
+    url: siteUrl,
+    siteName: "Adnan Yunus Mohammed | Engineering Portfolio",
     type: "website",
     locale: "en_US",
-    siteName: "Adnan Yunus Mohammed",
   },
+
+  /* Twitter / X Metadata */
 
   twitter: {
     card: "summary",
-    title: "Adnan Yunus Mohammed | Engineering Portfolio",
-    description:
-      "Software engineering, artificial intelligence, and cloud systems.",
+    title: siteTitle,
+    description: siteDescription,
   },
+
+  /* Search Engine Indexing */
 
   robots: {
     index: true,
     follow: true,
+
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
+
+  /* Website Classification */
+
+  category: "technology",
 };
+
+/* =========================================
+   Root Layout
+   ========================================= */
+
 
 export default function RootLayout({
   children,
@@ -81,8 +152,21 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}
       >
+        {/* Structured Data for Search Engines */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(
+              /</g,
+              "\\u003c"
+            ),
+          }}
+        />
+
         <Navbar />
+
         {children}
+
         <Footer />
       </body>
     </html>

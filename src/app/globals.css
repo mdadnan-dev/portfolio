@@ -1,6 +1,9 @@
 
 @import "tailwindcss";
 
+/* =========================================
+   Global Design Tokens
+   ========================================= */
 
 :root {
   --background: #09090b;
@@ -19,7 +22,9 @@
   --success: #34d399;
 }
 
-/* Tailwind design tokens */
+/* =========================================
+   Tailwind Design Tokens
+   ========================================= */
 
 @theme inline {
   --color-background: var(--background);
@@ -37,7 +42,9 @@
   --font-mono: var(--font-geist-mono);
 }
 
-/* Global behavior */
+/* =========================================
+   Global Behavior
+   ========================================= */
 
 html {
   scroll-behavior: smooth;
@@ -50,21 +57,23 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Custom text selection */
+/* Custom Text Selection */
 
 ::selection {
   background: #818cf8;
   color: #09090b;
 }
 
-/* Keyboard accessibility */
+/* Keyboard Accessibility */
 
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 
-/* Custom scrollbar */
+/* =========================================
+   Custom Scrollbar
+   ========================================= */
 
 ::-webkit-scrollbar {
   width: 8px;
@@ -83,32 +92,28 @@ body {
   background: var(--accent);
 }
 
-/* Respect reduced motion preferences */
+/* =========================================
+   Section Navigation Offset
+   ========================================= */
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  }
+section[id] {
+  scroll-margin-top: 100px;
 }
 
-
+#home {
+  scroll-margin-top: 0;
+}
 
 /* =========================================
-   Portfolio Animations
+   Optimized Portfolio Animations
    ========================================= */
+
+/* Keep essential content visible immediately */
 
 @keyframes fade-up {
   from {
-    opacity: 0;
-    transform: translateY(24px);
+    opacity: 1;
+    transform: translateY(10px);
   }
 
   to {
@@ -117,9 +122,11 @@ body {
   }
 }
 
+/* Subtle fade for non-critical content */
+
 @keyframes fade-in {
   from {
-    opacity: 0;
+    opacity: 0.8;
   }
 
   to {
@@ -127,10 +134,12 @@ body {
   }
 }
 
+/* Developer Code Card Entrance */
+
 @keyframes slide-in-right {
   from {
-    opacity: 0;
-    transform: translateX(32px);
+    opacity: 1;
+    transform: translateX(16px);
   }
 
   to {
@@ -139,51 +148,62 @@ body {
   }
 }
 
-/* Reusable animation classes */
+/* Reusable Animation Classes */
 
 .animate-fade-up {
-  animation: fade-up 0.7s ease-out both;
+  animation: fade-up 350ms ease-out both;
 }
 
 .animate-fade-in {
-  animation: fade-in 0.8s ease-out both;
+  animation: fade-in 350ms ease-out both;
 }
 
 .animate-slide-in-right {
-  animation: slide-in-right 0.9s ease-out both;
+  animation: slide-in-right 450ms ease-out both;
 }
 
-/* Staggered animation delays */
+/* =========================================
+   Optimized Staggered Animation Delays
+   ========================================= */
+
+/*
+  Existing class names are preserved for
+  compatibility with current components.
+
+  Actual animation delays are reduced.
+*/
 
 .animation-delay-100 {
-  animation-delay: 100ms;
+  animation-delay: 25ms;
 }
 
 .animation-delay-200 {
-  animation-delay: 200ms;
+  animation-delay: 50ms;
 }
 
 .animation-delay-300 {
-  animation-delay: 300ms;
+  animation-delay: 75ms;
 }
 
 .animation-delay-400 {
-  animation-delay: 400ms;
+  animation-delay: 100ms;
 }
 
 .animation-delay-500 {
-  animation-delay: 500ms;
+  animation-delay: 125ms;
 }
 
 .animation-delay-600 {
-  animation-delay: 600ms;
+  animation-delay: 150ms;
 }
 
 .animation-delay-700 {
-  animation-delay: 700ms;
+  animation-delay: 150ms;
 }
 
-/* Navigation link micro-interaction */
+/* =========================================
+   Navigation Link Micro-Interaction
+   ========================================= */
 
 .nav-link {
   position: relative;
@@ -203,7 +223,7 @@ body {
   );
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.25s ease;
+  transition: transform 250ms ease;
 }
 
 .nav-link:hover::after,
@@ -211,54 +231,31 @@ body {
   transform: scaleX(1);
 }
 
-/* Interactive button effects */
+/* =========================================
+   Interactive Button Effects
+   ========================================= */
 
 .interactive-button {
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease;
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
 }
 
-.interactive-button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.2);
+/* Restrict hover movement to suitable devices */
+
+@media (hover: hover) {
+  .interactive-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.2);
+  }
 }
 
 .interactive-button:active {
   transform: translateY(0);
 }
-
-/* Accessibility: Reduced motion */
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-fade-up,
-  .animate-fade-in,
-  .animate-slide-in-right {
-    animation: none !important;
-  }
-
-  .interactive-button,
-  .nav-link::after {
-    transition: none !important;
-  }
-
-  .interactive-button:hover {
-    transform: none;
-  }
-}
-
-
-section[id] {
-  scroll-margin-top: 100px;
-}
-
-#home {
-  scroll-margin-top: 0;
-}
-
 
 /* =========================================
    Scroll-Triggered Reveal Animation
@@ -280,12 +277,40 @@ section[id] {
   animation: scroll-reveal 550ms ease-out both;
 }
 
-/* Respect accessibility preferences */
+/* =========================================
+   Accessibility: Reduced Motion
+   ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-slide-in-right,
   .scroll-reveal-active {
-    animation: none;
+    animation: none !important;
     opacity: 1;
+    transform: none;
+  }
+
+  .interactive-button,
+  .nav-link::after {
+    transition: none !important;
+  }
+
+  .interactive-button:hover {
     transform: none;
   }
 }
